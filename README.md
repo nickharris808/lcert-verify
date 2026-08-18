@@ -23,15 +23,11 @@ not pretend otherwise.
 
 ## Install
 
-> **Not yet on PyPI.** Install from the repository — it works exactly the same:
->
-> ```
-> pip install git+https://github.com/nickharris808/lcert-verify.git
-> ```
+```
+pip install "lcert-verify @ git+https://github.com/nickharris808/lcert-verify.git@main"
+```
 
-```
-pip install lcert-verify
-```
+**Not on PyPI yet.** The name `lcert-verify` is unregistered, so `pip install lcert-verify` installs nothing today — use the line above, which installs exactly the same code. When the package is published this note goes and the plain name works.
 
 Or don't. Copy `src/lcert_verify/_verifier.py` — it is a single self-contained file — and run it.
 That is a supported use, and it is the point.
@@ -268,7 +264,7 @@ The whole story, and the objections answered, live at **[certified-oss](https://
 | [**lcert-verify**](https://github.com/nickharris808/lcert-verify) | Re-derive a manufacturing certificate's verdict. Stdlib only. |
 | [**equiv-receipt**](https://github.com/nickharris808/equiv-receipt) | Prove two circuits equivalent, with a receipt anyone can re-check. |
 | [**prereg-seal**](https://github.com/nickharris808/prereg-seal) | Seal acceptance criteria before you measure. |
-| [**cert-atlas**](https://github.com/nickharris808/cert-atlas) | 21 labelled forgeries and a metric no degenerate verifier can win. |
+| [**cert-atlas**](https://github.com/nickharris808/cert-atlas) | 28 labelled forgeries and a metric no degenerate verifier can win. |
 | [**certified-mcp**](https://github.com/nickharris808/certified-mcp) | The above, as tools your AI agent can call. |
 | [**lcert-verify-web**](https://github.com/nickharris808/lcert-verify-web) | The verifier in a browser. Nothing uploaded. |
 

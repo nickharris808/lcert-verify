@@ -123,7 +123,7 @@ That is actionable: locus 1, short by 0.155 in margin units.
 ## 7. Where to go next
 
 - **[cert-atlas](https://github.com/nickharris808/cert-atlas)** — score *this* verifier,
-  or your own, against 22 labelled forgeries.
+  or your own, against 28 labelled forgeries.
 - **[equiv-receipt](https://github.com/nickharris808/equiv-receipt)** — the same
   discipline for logic equivalence.
 - **[prereg-seal](https://github.com/nickharris808/prereg-seal)** — fix your acceptance

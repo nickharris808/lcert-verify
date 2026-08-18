@@ -194,3 +194,48 @@ taking down the run.
 
 Wall-clock of the closed certification engine that *produces* certificates. That is a
 different product and a different cost profile; nothing in this repository speaks to it.
+
+## Re-measured 2026-07-30, paired and interleaved
+
+Everything above this section was measured in **blocks** — each arm "in its own interpreter" — so load
+drift between the two landed entirely in the ratio. `oss/bench/harness.py` runs the arms **ABABAB**,
+records `getloadavg()` per rep, publishes min/median/max/spread for **both arms and the ratio
+separately**, and **refuses** (exit 4) below 5 usable reps or above a 3.0x spread rather than
+reporting a figure the run cannot support.
+
+`cert-atlas` corpus scoring, serial vs `-j 8`, n=5 interleaved per run, **2 runs** retained in
+the append-only ledger (`oss/bench/ledger.json`):
+
+| run | host load (1 min) | serial median | `-j 8` median | speedup | serial spread | `-j 8` spread | speedup spread |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 11.78 | 0.612 s | 0.155 s | **3.96x** | 1.184x | 1.255x | 1.073x |
+| 2 | 12.96 | 0.691 s | 0.202 s | **3.44x** | 1.135x | 1.52x | 1.699x |
+
+**Speedup across runs: 3.44x–3.96x.** This **confirms** the honest steer
+already published above — *"expect about 4x, not 6.7x"*.
+
+### Which quantity is robust — measured, and the answer was not stable
+
+The two runs **disagree**. In run 1 the **ratio** was tightest (1.073x, against 1.184x and
+1.255x). In run 2 the **serial absolute** was tightest (1.135x, with the ratio widest at
+1.699x).
+
+So at this load, on this host, **there is no single robust quantity** — and a run that had reported
+only one of them would have been reporting the run, not the system. That is the whole reason the
+harness publishes all three spreads and the ledger keeps every run: a single reading here would have
+supported either conclusion.
+
+It is also a genuine contrast with the sibling SOCS cache measurement, where the warm denominator sat
+two to three orders below its numerator and the ratio was *reliably* the fragile quantity. Denominator
+size and correlation decide this, and both must be measured rather than assumed.
+
+**Scope:** the verifier under test is a no-op process, so this measures the harness's own fan-out
+overhead, not a real verifier's work. One host, macOS, load ~10–13 throughout.
+
+### Not re-measured, and why
+
+The **parse-once** figures (1.43x, ~30%) compare a *"before"* version that **no longer exists** — the
+fix is in the shipped code, so re-running it would mean reconstructing deleted code. They are **kept,
+not retracted**: they were a real paired measurement of both versions at n=15/n=9, not a single
+reading. Read them as a historical measurement of a code state that is gone. Every other figure above
+predates this harness and is still block-measured.
