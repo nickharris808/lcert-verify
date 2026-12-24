@@ -27,7 +27,7 @@ not pretend otherwise.
 pip install "lcert-verify @ git+https://github.com/nickharris808/lcert-verify.git@main"
 ```
 
-**Not on PyPI yet.** The name `lcert-verify` is unregistered, so `pip install lcert-verify` installs nothing today — use the line above, which installs exactly the same code. When the package is published this note goes and the plain name works.
+**Not on PyPI.** Do not run `pip install lcert-verify`: this project has not published that name. Use the line above, which installs exactly the same code.
 
 Or don't. Copy `src/lcert_verify/_verifier.py` — it is a single self-contained file — and run it.
 That is a supported use, and it is the point.
